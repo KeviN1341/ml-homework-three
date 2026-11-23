@@ -1,0 +1,239 @@
+{
+  "source": {
+    "name": "SylvanL/Traditional-Chinese-Medicine-Exam",
+    "url": "https://huggingface.co/datasets/SylvanL/Traditional-Chinese-Medicine-Exam",
+    "inputs": {
+      "train": {
+        "file": "source/tcm_exam_train.jsonl",
+        "rows": 3672,
+        "sha256_lf": "0719e646bfbf200c0f359aa3cfd605c3ff79e2d4c9d66e9a88f3501fc05faf8b"
+      },
+      "test": {
+        "file": "source/tcm_exam_test.jsonl",
+        "rows": 500,
+        "sha256_lf": "44865ca689ff8cda43718b0b7c713c9029a43f9df6e57730d583bb7138b7662a"
+      }
+    }
+  },
+  "seed": 42,
+  "validation_fraction": 0.1,
+  "split_rule": "The project reserves 500 test rows in file order. Group by normalized stem; reserve test stems; choose entire groups per subject using a seeded SHA256 order. Mixed-subject groups stay in training.",
+  "schema": "id = input split + 1-based row number; options always has A–E; missing text = empty string.",
+  "dedup_rule": "NFKC/case/whitespace normalization; terminal sentence punctuation ignored; normalize the equivalent question wording 哪一项 to 哪项. For the same stem + option texts (order ignored unless options refer to other choices), retain first consistent source row; drop each conflicting group. No semantic fuzzy matching.",
+  "train_source_filter": {
+    "source_rows": 3672,
+    "retained": 3585,
+    "removed": {
+      "unanswerable": 12,
+      "ambiguous_option_markers": 2,
+      "duplicate_gold_option_text": 15,
+      "same_stem_as_test": 7,
+      "conflicting_labels": 0,
+      "identical_question": 51
+    },
+    "removed_ids_by_reason": {
+      "unanswerable": [
+        "train-1737",
+        "train-2131",
+        "train-2132",
+        "train-2161",
+        "train-2162",
+        "train-2320",
+        "train-2321",
+        "train-2426",
+        "train-2489",
+        "train-2725",
+        "train-2726",
+        "train-3068"
+      ],
+      "ambiguous_option_markers": [
+        "train-1236",
+        "train-3067"
+      ],
+      "duplicate_gold_option_text": [
+        "train-2828",
+        "train-2851",
+        "train-2937",
+        "train-2957",
+        "train-2988",
+        "train-2989",
+        "train-2999",
+        "train-3070",
+        "train-3090",
+        "train-3125",
+        "train-3127",
+        "train-3128",
+        "train-3129",
+        "train-3135",
+        "train-3136"
+      ],
+      "same_stem_as_test": [
+        "train-0433",
+        "train-0434",
+        "train-0456",
+        "train-0457",
+        "train-0617",
+        "train-1421",
+        "train-3115"
+      ],
+      "identical_question": [
+        "train-0301",
+        "train-1502",
+        "train-1557",
+        "train-2897",
+        "train-2898",
+        "train-2899",
+        "train-2900",
+        "train-2901",
+        "train-2902",
+        "train-2903",
+        "train-2923",
+        "train-2904",
+        "train-2924",
+        "train-2905",
+        "train-2906",
+        "train-2907",
+        "train-2908",
+        "train-2909",
+        "train-2910",
+        "train-2911",
+        "train-2912",
+        "train-2913",
+        "train-2914",
+        "train-2915",
+        "train-2916",
+        "train-2917",
+        "train-2918",
+        "train-2919",
+        "train-2945",
+        "train-2946",
+        "train-2947",
+        "train-2948",
+        "train-2949",
+        "train-2950",
+        "train-2951",
+        "train-2952",
+        "train-2953",
+        "train-2954",
+        "train-2955",
+        "train-2956",
+        "train-2958",
+        "train-2959",
+        "train-2960",
+        "train-2961",
+        "train-2962",
+        "train-2963",
+        "train-2964",
+        "train-3007",
+        "train-3211",
+        "train-3210",
+        "train-3296"
+      ]
+    },
+    "ambiguous_markers_in_source": [
+      "train-1236",
+      "train-2725",
+      "train-2726",
+      "train-3067",
+      "train-3068"
+    ],
+    "mixed_subject_stem_groups_kept_in_train": 2
+  },
+  "test_audit": {
+    "complete_five_choices": 492,
+    "nonempty_option_histogram": {
+      "0": 1,
+      "1": 2,
+      "4": 5,
+      "5": 492
+    },
+    "answerable": 495,
+    "unanswerable_ids": [
+      "test-0011",
+      "test-0025",
+      "test-0085",
+      "test-0153",
+      "test-0156"
+    ],
+    "answerable_rule": "At least 2 nonempty choices and the gold label names a nonempty choice.",
+    "identical_gold_text_ids": [
+      "test-0071",
+      "test-0315"
+    ],
+    "answerable_without_gold_text_tie": 493,
+    "ambiguous_option_marker_ids": [],
+    "position_sensitive_ids": [
+      "test-0010",
+      "test-0031",
+      "test-0041",
+      "test-0070",
+      "test-0075",
+      "test-0121",
+      "test-0158",
+      "test-0166",
+      "test-0198",
+      "test-0242",
+      "test-0258",
+      "test-0286",
+      "test-0352",
+      "test-0394",
+      "test-0404",
+      "test-0441",
+      "test-0476",
+      "test-0487"
+    ],
+    "position_rule": "Heuristic explicit cross-option references (e.g., 以上均非). Moving these can change the meaning; avoid permuting them or exclude them from the comparison."
+  },
+  "counts": {
+    "train": 3227,
+    "validation": 358,
+    "test": 500
+  },
+  "by_subject": {
+    "train": {
+      "中医儿科学": 490,
+      "中医内科": 575,
+      "中医基础理论": 289,
+      "中医外科": 232,
+      "中医诊断学": 328,
+      "中药学": 571,
+      "方剂学": 297,
+      "针灸学": 445
+    },
+    "validation": {
+      "中医儿科学": 54,
+      "中医内科": 64,
+      "中医基础理论": 32,
+      "中医外科": 26,
+      "中医诊断学": 36,
+      "中药学": 64,
+      "方剂学": 33,
+      "针灸学": 49
+    },
+    "test": {
+      "中医儿科学": 62,
+      "中医内科": 100,
+      "中医基础理论": 37,
+      "中医外科": 29,
+      "中医诊断学": 50,
+      "中药学": 108,
+      "方剂学": 46,
+      "针灸学": 68
+    }
+  },
+  "validation_target_by_subject": {
+    "中医儿科学": 54,
+    "中医内科": 64,
+    "中医基础理论": 32,
+    "中医外科": 26,
+    "中医诊断学": 36,
+    "中药学": 64,
+    "方剂学": 33,
+    "针灸学": 49
+  },
+  "outputs_sha256": {
+    "train.jsonl": "5098cc5e5730f203a1363c6dfb0c77c842449311b043188bbbcfafc82366186d",
+    "validation.jsonl": "4631bbe078d0e092e281f446e66497b0ac961cb6340fcee3543aaac854ccb17c",
+    "test.jsonl": "0e96ec52789b098e7abc8e083cbc2577cac651b4c39ce7daefbb0bbff9ee13d8"
+  }
+}

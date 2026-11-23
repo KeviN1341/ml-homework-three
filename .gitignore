@@ -1,0 +1,10 @@
+# 单个文件 316.7 MB，超过 GitHub 100 MB 硬限制，无法进入 git 历史。
+# 该文件与原始压缩包通过 Release 附件分发，见 README。
+1_CNN摩托车图片检索实验/category-recognition-cnn-2017a-data-only/practical-category-recognition-cnn-2017a/data/cnn/imagenet-vgg-m-128.mat
+
+# 临时文件
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

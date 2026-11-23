@@ -1,0 +1,5 @@
+# 随包文本模型推理；使用 GPU 时先安装与驱动匹配的 PyTorch 2.8.0 构建。
+# 离线的预览、数据导出、比较评分和多数选项基线只需要 Python 标准库。
+torch==2.8.0
+transformers==5.3.0
+accelerate==1.12.0

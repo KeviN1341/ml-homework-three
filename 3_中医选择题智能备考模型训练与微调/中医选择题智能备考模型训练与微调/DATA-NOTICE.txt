@@ -1,0 +1,19 @@
+数据来源与许可
+
+题库由 Hugging Face 用户 SylvanL 发布：
+SylvanL/Traditional-Chinese-Medicine-Exam
+https://huggingface.co/datasets/SylvanL/Traditional-Chinese-Medicine-Exam
+
+作者发布的原始 CSV 共 4,191 条记录。学生版提供划分好的训练、验证和测试集。原始 CSV 对应版本：
+https://huggingface.co/datasets/SylvanL/Traditional-Chinese-Medicine-Exam/blob/a55fa3a503369e1df6034c5e1ee80dab9fb6f3f9/tcm_exam_1.csv
+文件 SHA-256：6d7c0347599cab464bcf53a9cc7ad709e4b7f1733f87826f7f067ab2124c2a96
+
+上游数据集标注的许可为 Apache License 2.0。英文全文见本文件夹的 licenses/Apache-2.0.txt。
+官方许可文本：https://www.apache.org/licenses/LICENSE-2.0.txt
+
+本作业将题库整理为 JSONL，拆分题干、选项和标准答案。固定的 500 道测试题在原表中对应 519 条记录；题目、选项、学科与答案均相同的 19 条额外副本不再进入训练。制作题库时分别保留 3,672 条训练候选记录和 500 条测试记录。
+
+训练候选中再筛除 87 条：51 条重复、15 条标准答案文本与另一选项重复、12 条有效选项不足或正确项为空、7 条与测试题干重合、2 条选项标记不清。其余 3,585 条按学科和题干分为 3,227 道训练题、358 道验证题。500 道测试题全部保留。换序实验会移动适合换序的题目的选项，并同步更新答案字母。训练筛选明细和划分规则见 data/manifest.json。
+
+以上许可说明适用于上游题库，不代表本作业代码或学生所选模型的许可。本文件夹不含模型权重。模型可自选；随包示例默认使用 Qwen/Qwen3.5-0.8B，其模型信息见官方页面：
+https://huggingface.co/Qwen/Qwen3.5-0.8B

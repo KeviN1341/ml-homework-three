@@ -1,0 +1,3 @@
+# 仅使用随包 Qwen3.5-0.8B 的 LoRA 训练示例时需要；自选模型的训练环境由学生决定。
+-r requirements.txt
+peft==0.18.1
