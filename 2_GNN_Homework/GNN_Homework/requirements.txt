@@ -1,0 +1,13 @@
+# GNN 大作业最小依赖（纯 CPU 即可，无需 GPU，无需 torch_geometric / dgl）
+# 安装 CPU 版 PyTorch（体积小，推荐）：
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# 国内网络可改用镜像安装其余依赖：
+#   pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+#
+# 注意：torch < 2.3 与 numpy 2.x 不兼容（调用 .numpy() / t-SNE 时会报 "Numpy is not available"）。
+# 如果必须使用旧版 torch，请改装 numpy<2。
+torch>=2.3
+numpy>=1.21
+scipy>=1.7
+matplotlib>=3.5
+scikit-learn>=1.0
