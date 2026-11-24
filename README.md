@@ -12,15 +12,37 @@
 
 ## 关于大体积数据文件
 
-GitHub 对单个文件有 **100 MB** 的硬限制，超出会被服务器直接拒绝。因此下面这个文件没有进入 git 历史：
+GitHub 对单个文件有 **100 MB** 的硬限制，超出会被服务器直接拒绝。因此下面这个文件不在 git 历史里：
 
 ```
 1_CNN摩托车图片检索实验/category-recognition-cnn-2017a-data-only/
   practical-category-recognition-cnn-2017a/data/cnn/imagenet-vgg-m-128.mat   (316.7 MB)
 ```
 
-请到本仓库的 **Releases** 页面下载 `imagenet-vgg-m-128.mat`，放回上面这个路径即可正常运行作业一。
-同一次 Release 里也附带了完整的原始压缩包 `机器学习大作业三选一.zip`（789 MB），可用于一次性获取全部材料。
+它和原始压缩包一起放在 Release 里，并且**按 40 MB 切成了分片**（上传链路撑不住单个大文件的长连接）：
+
+| 内容 | 分片 |
+| --- | --- |
+| `imagenet-vgg-m-128.mat`（316.7 MB） | `imagenet-vgg-m-128.mat.part01` … `part08` |
+| 原始完整压缩包 `ml-homework-three-full-package.zip`（789 MB） | `ml-homework-three-full-package.zip.part01` … `part20` |
+
+全部在 **[Releases → v1.0-assets](https://github.com/KeviN1341/ml-homework-three/releases/tag/v1.0-assets)**。
+
+### 还原方法
+
+Windows（PowerShell），把同一组 `partNN` 下载到同一个目录后：
+
+```powershell
+.\tools\reassemble.ps1 -Stem imagenet-vgg-m-128.mat -PartDir . -OutDir .
+```
+
+Linux / macOS：
+
+```bash
+cat imagenet-vgg-m-128.mat.part* > imagenet-vgg-m-128.mat
+```
+
+还原出的 `imagenet-vgg-m-128.mat` 放回上面那个 `data/cnn/` 路径，作业一即可正常运行。
 
 ## 快速开始
 
